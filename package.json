@@ -1,12 +1,15 @@
 {
   "name": "wsl-widget",
   "private": true,
+  "description": "WSL Project Launcher",
+  "author": "Chetan Upare",
   "version": "1.0.0",
   "type": "module",
   "main": "main.js",
   "scripts": {
     "dev": "concurrently \"vite\" \"wait-on tcp:5173 && electron .\"",
     "build": "vite build",
+    "dist": "vite build && cross-env NODE_ENV=production electron-builder",
     "lint": "oxlint",
     "preview": "vite preview"
   },
@@ -24,10 +27,29 @@
     "concurrently": "^10.0.3",
     "cross-env": "^10.1.0",
     "electron": "^43.1.0",
+    "electron-builder": "^26.15.3",
     "oxlint": "^1.71.0",
     "postcss": "^8.5.19",
     "tailwindcss": "^4.3.2",
     "vite": "^8.1.1",
     "wait-on": "^9.0.10"
+  },
+  "build": {
+    "appId": "com.wsl.launcher",
+    "productName": "WSL Project Launcher",
+    "directories": {
+      "output": "out_release"
+    },
+    "win": {
+      "target": [
+        "portable"
+      ]
+    },
+    "files": [
+      "dist/**/*",
+      "main.js",
+      "preload.cjs",
+      "package.json"
+    ]
   }
 }

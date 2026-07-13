@@ -33,7 +33,8 @@ function createWindow() {
             nodeIntegration: false,
             contextIsolation: true,
             preload: path.join(__dirname, 'preload.cjs')
-        }
+        },
+        icon: path.join(__dirname, 'public', 'icon.png')
     });
 
     if (process.env.NODE_ENV !== 'production') {
@@ -56,8 +57,8 @@ app.whenReady().then(() => {
     createWindow();
 
     // Create System Tray Icon
-    const iconBase64 = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAOElEQVR42mP8z8AARGD8D8QgwMTAwIAmBBXEhMHAwIjOhwkwhcEUMGEywBQxYVJMTBgV41KMSzEAANq1CQGz/Y9cAAAAAElFTkSuQmCC";
-    tray = new Tray(nativeImage.createFromDataURL(iconBase64));
+    const trayIconPath = path.join(__dirname, 'public', 'icon.png');
+    tray = new Tray(nativeImage.createFromPath(trayIconPath).resize({ width: 16, height: 16 }));
     
     const contextMenu = Menu.buildFromTemplate([
         { label: 'Show Widget', click: () => mainWindow.show() },
